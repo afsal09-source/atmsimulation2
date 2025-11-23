@@ -1,0 +1,625 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: radial-gradient(circle at center, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    color: #00fff7;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    animation: containerGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes containerGlow {
+    0% {
+        box-shadow: 0 0 20px #00fff7, 0 0 40px #ff00ff;
+    }
+    50% {
+        box-shadow: 0 0 40px #00fff7, 0 0 80px #ff00ff;
+    }
+    100% {
+        box-shadow: 0 0 20px #00fff7, 0 0 40px #ff00ff;
+    }
+}
+
+.atm-machine {
+    background: #0a1a2a;
+    border-radius: 15px;
+    box-shadow:
+        0 0 15px #00fff7,
+        0 0 30px #00fff7,
+        0 0 45px #00fff7,
+        0 0 60px #ff00ff,
+        0 0 100px #ff00ff;
+    overflow: hidden;
+    position: relative;
+    border: 3px solid #00fff7;
+    animation: neonPulse 3s ease-in-out infinite alternate;
+    transition: box-shadow 0.3s ease;
+}
+
+.atm-machine:hover {
+    box-shadow:
+        0 0 30px #00fff7,
+        0 0 60px #00fff7,
+        0 0 90px #00fff7,
+        0 0 120px #ff00ff,
+        0 0 150px #ff00ff;
+}
+
+.atm-header {
+    background: #011627;
+    color: #00fff7;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 4px solid #ff00ff;
+    text-shadow:
+        0 0 8px #00fff7,
+        0 0 16px #00fff7,
+        0 0 32px #ff00ff,
+        0 0 48px #ff00ff;
+    animation: headerGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes headerGlow {
+    0% {
+        text-shadow:
+            0 0 8px #00fff7,
+            0 0 16px #00fff7,
+            0 0 32px #ff00ff,
+            0 0 48px #ff00ff;
+    }
+    50% {
+        text-shadow:
+            0 0 16px #00fff7,
+            0 0 32px #00fff7,
+            0 0 64px #ff00ff,
+            0 0 96px #ff00ff;
+    }
+    100% {
+        text-shadow:
+            0 0 8px #00fff7,
+            0 0 16px #00fff7,
+            0 0 32px #ff00ff,
+            0 0 48px #ff00ff;
+    }
+}
+
+.atm-header h1 {
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-shadow:
+        0 0 8px #00fff7,
+        0 0 16px #00fff7,
+        0 0 32px #ff00ff;
+    animation: headerTextPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes headerTextPulse {
+    0% {
+        text-shadow:
+            0 0 8px #00fff7,
+            0 0 16px #00fff7,
+            0 0 32px #ff00ff;
+    }
+    50% {
+        text-shadow:
+            0 0 16px #00fff7,
+            0 0 32px #00fff7,
+            0 0 64px #ff00ff;
+    }
+    100% {
+        text-shadow:
+            0 0 8px #00fff7,
+            0 0 16px #00fff7,
+            0 0 32px #ff00ff;
+    }
+}
+
+.atm-header .bank-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff00ff;
+    text-shadow:
+        0 0 8px #ff00ff,
+        0 0 16px #ff00ff;
+    animation: bankNameGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes bankNameGlow {
+    0% {
+        text-shadow:
+            0 0 8px #ff00ff,
+            0 0 16px #ff00ff;
+    }
+    50% {
+        text-shadow:
+            0 0 16px #ff00ff,
+            0 0 32px #ff00ff;
+    }
+    100% {
+        text-shadow:
+            0 0 8px #ff00ff,
+            0 0 16px #ff00ff;
+    }
+}
+
+.screen {
+    background: #011627;
+    min-height: 400px;
+    padding: 30px;
+    display: none;
+    animation: fadeInSlide 0.7s ease forwards;
+    border-radius: 10px;
+    box-shadow:
+        0 0 15px #00fff7,
+        0 0 30px #00fff7 inset;
+    color: #00fff7;
+    border: 1px solid #00fff7;
+    transition: box-shadow 0.3s ease;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeInSlide 0.7s ease forwards;
+    box-shadow:
+        0 0 30px #00fff7,
+        0 0 60px #00fff7 inset;
+}
+
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: drop-shadow(0 0 0 #00fff7);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: drop-shadow(0 0 20px #00fff7);
+    }
+}
+
+.screen-content {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.screen-content h2 {
+    color: #00fff7;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 1.5rem;
+    padding-bottom: 15px;
+    border-bottom: 4px solid #ff00ff;
+    text-shadow:
+        0 0 8px #00fff7,
+        0 0 16px #ff00ff;
+    animation: headerGlow 4s ease-in-out infinite alternate;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #00fff7;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-shadow:
+        0 0 5px #00fff7,
+        0 0 10px #00fff7;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #00fff7;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #011627;
+    color: #00fff7;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    text-shadow: 0 0 5px #00fff7;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ff00ff;
+    box-shadow:
+        0 0 15px #ff00ff,
+        0 0 30px #ff00ff;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: inline-block;
+    text-align: center;
+    text-shadow:
+        0 0 8px #00fff7,
+        0 0 16px #00fff7;
+    box-shadow:
+        0 0 10px #00fff7;
+}
+
+.btn-primary {
+    background: #00fff7;
+    color: #011627;
+    box-shadow:
+        0 0 15px #00fff7,
+        0 0 30px #00fff7;
+    animation: buttonGlow 3s ease-in-out infinite alternate;
+}
+
+.btn-primary:hover {
+    background: #ff00ff;
+    color: #011627;
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 25px #ff00ff,
+        0 0 50px #ff00ff;
+}
+
+@keyframes buttonGlow {
+    0% {
+        box-shadow:
+            0 0 15px #00fff7,
+            0 0 30px #00fff7;
+    }
+    50% {
+        box-shadow:
+            0 0 30px #00fff7,
+            0 0 60px #00fff7;
+    }
+    100% {
+        box-shadow:
+            0 0 15px #00fff7,
+            0 0 30px #00fff7;
+    }
+}
+
+.btn-secondary {
+    background: #203a43;
+    color: #00fff7;
+    box-shadow:
+        0 0 8px #00fff7 inset;
+    animation: buttonGlowSecondary 3s ease-in-out infinite alternate;
+}
+
+.btn-secondary:hover {
+    background: #2c5364;
+    color: #00fff7;
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 20px #00fff7 inset;
+}
+
+@keyframes buttonGlowSecondary {
+    0% {
+        box-shadow:
+            0 0 8px #00fff7 inset;
+    }
+    50% {
+        box-shadow:
+            0 0 16px #00fff7 inset;
+    }
+    100% {
+        box-shadow:
+            0 0 8px #00fff7 inset;
+    }
+}
+
+.btn-danger {
+    background: #ff00ff;
+    color: #011627;
+    box-shadow:
+        0 0 15px #ff00ff,
+        0 0 30px #ff00ff;
+    animation: buttonGlowDanger 3s ease-in-out infinite alternate;
+}
+
+.btn-danger:hover {
+    background: #00fff7;
+    color: #011627;
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 25px #00fff7,
+        0 0 50px #00fff7;
+}
+
+@keyframes buttonGlowDanger {
+    0% {
+        box-shadow:
+            0 0 15px #ff00ff,
+            0 0 30px #ff00ff;
+    }
+    50% {
+        box-shadow:
+            0 0 30px #ff00ff,
+            0 0 60px #ff00ff;
+    }
+    100% {
+        box-shadow:
+            0 0 15px #ff00ff,
+            0 0 30px #ff00ff;
+    }
+}
+
+.btn-option {
+    background: #00fff7;
+    color: #011627;
+    width: 100%;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow:
+        0 0 15px #00fff7;
+    animation: buttonGlow 3s ease-in-out infinite alternate;
+}
+
+.btn-option:hover {
+    background: #ff00ff;
+    color: #011627;
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 25px #ff00ff;
+}
+
+.btn-amount {
+    background: #ff00ff;
+    color: #011627;
+    margin: 5px;
+    flex: 1;
+    box-shadow:
+        0 0 15px #ff00ff;
+    animation: buttonGlowDanger 3s ease-in-out infinite alternate;
+}
+
+.btn-amount:hover {
+    background: #00fff7;
+    color: #011627;
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 25px #00fff7;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.button-group .btn {
+    flex: 1;
+}
+
+.message {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    text-shadow:
+        0 0 8px #00fff7;
+    animation: messageGlow 3s ease-in-out infinite alternate;
+}
+
+.message.success {
+    background: #0a1a2a;
+    color: #00ff99;
+    border: 1px solid #00ff99;
+    box-shadow:
+        0 0 20px #00ff99;
+}
+
+.message.error {
+    background: #2a0a0a;
+    color: #ff3399;
+    border: 1px solid #ff3399;
+    box-shadow:
+        0 0 20px #ff3399;
+}
+
+@keyframes messageGlow {
+    0% {
+        text-shadow:
+            0 0 8px #00fff7;
+        box-shadow:
+            0 0 10px #00fff7;
+    }
+    50% {
+        text-shadow:
+            0 0 16px #00fff7;
+        box-shadow:
+            0 0 20px #00fff7;
+    }
+    100% {
+        text-shadow:
+            0 0 8px #00fff7;
+        box-shadow:
+            0 0 10px #00fff7;
+    }
+}
+
+.account-info {
+    background: #011627;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow:
+        0 0 20px #00fff7;
+    animation: accountGlow 4s ease-in-out infinite alternate;
+}
+
+.account-info p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+    text-shadow:
+        0 0 8px #00fff7;
+}
+
+@keyframes accountGlow {
+    0% {
+        box-shadow:
+            0 0 10px #00fff7;
+    }
+    50% {
+        box-shadow:
+            0 0 20px #00fff7;
+    }
+    100% {
+        box-shadow:
+            0 0 10px #00fff7;
+    }
+}
+
+.menu-options {
+    display: grid;
+    gap: 15px;
+}
+
+.balance-display {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.balance-amount {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #00ff99;
+    margin: 20px 0;
+    text-shadow:
+        0 0 20px #00ff99;
+    animation: balanceGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes balanceGlow {
+    0% {
+        text-shadow:
+            0 0 10px #00ff99;
+    }
+    50% {
+        text-shadow:
+            0 0 20px #00ff99;
+    }
+    100% {
+        text-shadow:
+            0 0 10px #00ff99;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+        padding: 10px;
+    }
+    
+    .atm-machine {
+        border-radius: 10px;
+    }
+    
+    .atm-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .screen {
+        padding: 20px;
+    }
+    
+    .screen-content h2 {
+        font-size: 1.3rem;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .quick-amounts {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Neon pulse animation */
+@keyframes neonPulse {
+    0% {
+        box-shadow:
+            0 0 10px #00fff7,
+            0 0 20px #00fff7,
+            0 0 40px #ff00ff,
+            0 0 60px #ff00ff;
+    }
+    100% {
+        box-shadow:
+            0 0 20px #00fff7,
+            0 0 40px #00fff7,
+            0 0 80px #ff00ff,
+            0 0 100px #ff00ff;
+    }
+}
+
+/* Button press animation */
+@keyframes buttonPress {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 20px #00fff7;
+    }
+    50% {
+        transform: scale(0.95);
+        box-shadow: 0 0 10px #00fff7;
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px #00fff7;
+    }
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-danger:active,
+.btn-option:active,
+.btn-amount:active {
+    animation: buttonPress 0.3s ease;
+}
+
+/* Typing effect for messages */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+.message {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #00fff7;
+    animation: typing 1s steps(20) 1;
+}

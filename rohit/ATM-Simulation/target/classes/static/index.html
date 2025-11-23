@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Simulation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="atm-machine">
+            <div class="atm-header">
+                <h1><i class="fas fa-building"></i> ATM Simulation</h1>
+                <div class="bank-name">Global Bank</div>
+            </div>
+            
+            <!-- Login Screen -->
+            <div id="loginScreen" class="screen active">
+                <div class="screen-content">
+                    <h2>Insert Card / Enter Account</h2>
+                    <div class="form-group">
+                        <label for="accountNumber"><i class="fas fa-credit-card"></i> Account Number</label>
+                        <input type="text" id="accountNumber" placeholder="Enter your account number">
+                    </div>
+                    <div class="form-group">
+                        <label for="pin"><i class="fas fa-key"></i> PIN</label>
+                        <input type="password" id="pin" placeholder="Enter your PIN">
+                    </div>
+                    <button id="loginBtn" class="btn btn-primary">Login</button>
+                    <div id="loginMessage" class="message"></div>
+                </div>
+            </div>
+            
+            <!-- Main Menu Screen -->
+            <div id="mainMenuScreen" class="screen">
+                <div class="screen-content">
+                    <h2>Welcome, <span id="userName">User</span>!</h2>
+                    <div class="account-info">
+                        <p><strong>Account:</strong> <span id="userAccount">****</span></p>
+                        <p><strong>Balance:</strong> ₹<span id="userBalance">0.00</span></p>
+                    </div>
+                    <div class="menu-options">
+                        <button class="btn btn-option" onclick="showScreen('withdrawScreen')">
+                            <i class="fas fa-money-bill-wave"></i> Withdraw
+                        </button>
+                        <button class="btn btn-option" onclick="showScreen('depositScreen')">
+                            <i class="fas fa-money-bill-wave"></i> Deposit
+                        </button>
+                        <button class="btn btn-option" onclick="checkBalance()">
+                            <i class="fas fa-balance-scale"></i> Check Balance
+                        </button>
+                        <button class="btn btn-option" onclick="showScreen('transferScreen')">
+                            <i class="fas fa-exchange-alt"></i> Transfer
+                        </button>
+                        <button class="btn btn-danger" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Withdraw Screen -->
+            <div id="withdrawScreen" class="screen">
+                <div class="screen-content">
+                    <h2>Withdraw Money</h2>
+                    <div class="quick-amounts">
+                        <button class="btn btn-amount" onclick="quickWithdraw(20)"> ₹20 </button>
+                        <button class="btn btn-amount" onclick="quickWithdraw(50)"> ₹50 </button>
+                        <button class="btn btn-amount" onclick="quickWithdraw(100)"> ₹100 </button>
+                        <button class="btn btn-amount" onclick="quickWithdraw(200)"> ₹200 </button>
+                    </div>
+                    <div class="form-group">
+                        <label for="withdrawAmount"><i class="fas fa-money-bill"></i> Enter Amount</label>
+                        <input type="number" id="withdrawAmount" placeholder="Enter amount to withdraw">
+                    </div>
+                    <div class="button-group">
+                        <button id="withdrawBtn" class="btn btn-primary">Withdraw</button>
+                        <button class="btn btn-secondary" onclick="showScreen('mainMenuScreen')">Back</button>
+                    </div>
+                    <div id="withdrawMessage" class="message"></div>
+                </div>
+            </div>
+            
+            <!-- Deposit Screen -->
+            <div id="depositScreen" class="screen">
+                <div class="screen-content">
+                    <h2>Deposit Money</h2>
+                    <div class="form-group">
+                        <label for="depositAmount"><i class="fas fa-money-bill"></i> Enter Amount</label>
+                        <input type="number" id="depositAmount" placeholder="Enter amount to deposit">
+                    </div>
+                    <div class="button-group">
+                        <button id="depositBtn" class="btn btn-primary">Deposit</button>
+                        <button class="btn btn-secondary" onclick="showScreen('mainMenuScreen')">Back</button>
+                    </div>
+                    <div id="depositMessage" class="message"></div>
+                </div>
+            </div>
+            
+            <!-- Transfer Screen -->
+            <div id="transferScreen" class="screen">
+                <div class="screen-content">
+                    <h2>Transfer Money</h2>
+                    <div class="form-group">
+                        <label for="toAccount"><i class="fas fa-credit-card"></i> To Account Number</label>
+                        <input type="text" id="toAccount" placeholder="Enter recipient account number">
+                    </div>
+                    <div class="form-group">
+                        <label for="transferAmount"><i class="fas fa-money-bill"></i> Amount</label>
+                        <input type="number" id="transferAmount" placeholder="Enter amount to transfer">
+                    </div>
+                    <div class="button-group">
+                        <button id="transferBtn" class="btn btn-primary">Transfer</button>
+                        <button class="btn btn-secondary" onclick="showScreen('mainMenuScreen')">Back</button>
+                    </div>
+                    <div id="transferMessage" class="message"></div>
+                </div>
+            </div>
+            
+            <!-- Balance Screen -->
+            <div id="balanceScreen" class="screen">
+                <div class="screen-content">
+                    <h2>Account Balance</h2>
+                    <div class="balance-display">
+                        <h3>Current Balance</h3>
+                        <p class="balance-amount">₹<span id="balanceAmount">0.00</span></p>
+                    </div>
+                    <button class="btn btn-secondary" onclick="showScreen('mainMenuScreen')">Back to Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
